@@ -1,8 +1,26 @@
 {
   "name": "to-clash-web",
   "version": "0.0.1",
+  "description": "A local Next.js web tool that converts supported mobile-client airport subscriptions into Clash Verge import URLs.",
   "type": "module",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZorionS01/to-clash-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZorionS01/to-clash-web/issues"
+  },
+  "homepage": "https://github.com/ZorionS01/to-clash-web#readme",
+  "keywords": [
+    "clash",
+    "clash-verge",
+    "subscription",
+    "nextjs",
+    "shadcn-ui",
+    "zustand"
+  ],
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

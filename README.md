@@ -1,10 +1,15 @@
 # toClash Web
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-App%20Router-black)](https://nextjs.org/)
+
 toClash Web is a local web tool for turning supported mobile-client airport
 subscriptions into Clash Verge import URLs. It runs on your own machine, keeps
 account credentials local, and proxies upstream subscription requests through
 Next.js Route Handlers so Clash Verge can read node data and subscription usage
 headers.
+
+Repository: [ZorionS01/to-clash-web](https://github.com/ZorionS01/to-clash-web)
 
 ## Features
 
@@ -16,13 +21,12 @@ headers.
 
 ## Tech Stack
 
-- Next.js App Router
-- React
-- TypeScript 5
-- TailwindCSS v4
-- shadcn/ui
-- Zustand
-- Native `fetch` first; Axios is intentionally not included yet
+- **Framework:** Next.js App Router, React
+- **Language:** TypeScript 5
+- **Styling:** TailwindCSS v4, shadcn/ui
+- **State:** Zustand
+- **Networking:** native `fetch` first, local Route Handlers for upstream proxying
+- **Tooling:** ESLint, Prettier
 
 TanStack Query is planned for a later version when remote data caching and
 mutation flows become more complex.
