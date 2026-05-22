@@ -1,21 +1,94 @@
-# Next.js template
+# toClash Web
 
-This is a Next.js template with shadcn/ui.
+toClash Web is a local web tool for turning supported mobile-client airport
+subscriptions into Clash Verge import URLs. It runs on your own machine, keeps
+account credentials local, and proxies upstream subscription requests through
+Next.js Route Handlers so Clash Verge can read node data and subscription usage
+headers.
 
-## Adding components
+## Features
 
-To add components to your app, run the following command:
+- Login with a supported airport account and fetch the client token locally.
+- Generate a Clash Verge subscription URL backed by a local proxy endpoint.
+- Forward subscription metadata such as traffic usage and expiration time.
+- Preview and download a fallback Clash YAML wrapper.
+- Optional upstream HTTP proxy support for local network environments.
+
+## Tech Stack
+
+- Next.js App Router
+- React
+- TypeScript 5
+- TailwindCSS v4
+- shadcn/ui
+- Zustand
+- Native `fetch` first; Axios is intentionally not included yet
+
+TanStack Query is planned for a later version when remote data caching and
+mutation flows become more complex.
+
+## Supported Airports
+
+- 青云梯
+- FlyingBird
+- 自由猫
+- XXYun
+- 龙猫
+- 肥猫云
+
+## Getting Started
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev
 ```
 
-This will place the ui components in the `components` directory.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000), choose an airport, log in,
+generate the subscription URL, and import that URL into Clash Verge.
 
-## Using components
+Do not import the downloaded YAML as the primary subscription. Clash Verge
+should import the generated local URL, for example:
 
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```text
+http://127.0.0.1:3000/api/subscription?airport=feimaoyun&flag=meta&token=...
 ```
+
+The local server must stay running for Clash Verge refreshes to work.
+
+## Upstream Proxy
+
+If the official client can log in but this web tool cannot reach the upstream
+airport API, configure a local HTTP proxy:
+
+```bash
+copy .env.example .env.local
+```
+
+Then edit `.env.local`:
+
+```env
+UPSTREAM_PROXY=http://127.0.0.1:7897
+```
+
+Common local proxy ports are `7897`, `7890`, and `10808`. Restart the dev server
+after changing environment variables.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run typecheck
+npm run format:check
+```
+
+## Security Notes
+
+- Credentials are submitted only to the local Next.js server.
+- Tokens appear in the generated local subscription URL. Do not share that URL.
+- This project does not store accounts, passwords, or tokens in a database.
+
+## License
+
+MIT
